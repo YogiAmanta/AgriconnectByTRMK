@@ -1,0 +1,3 @@
+
+        // Load payment account settings
+        loadPaymentAccountSettings();

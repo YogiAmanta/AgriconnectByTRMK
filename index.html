@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriConnect - Dashboard Petani</title>
+    <meta name="description" content="AgriConnect - Platform yang menghubungkan petani dengan pasar">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-gray-50">
+    <!-- Role Selection Page -->
+    <div id="roleSelectionPage" class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-4xl">
+            <div class="text-center mb-12 slide-in">
+                <h1 class="text-5xl font-bold text-gray-800 mb-3">🌾 AgriConnect</h1>
+                <p class="text-xl text-gray-600">Menghubungkan Petani dengan Pasar</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Petani Card -->
+                <div onclick="selectRole('petani')" class="role-card bg-white rounded-2xl card-shadow p-8 text-center">
+                    <div class="role-icon">🌾</div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-3">Petani</h2>
+                    <p class="text-gray-600 mb-6">Jual hasil panen Anda langsung ke pasar dengan harga terbaik</p>
+                    <button class="btn-primary text-white px-8 py-3 rounded-lg font-semibold w-full">
+                        Masuk sebagai Petani
+                    </button>
+                </div>
+
+                <!-- Pasar Card -->
+                <div onclick="selectRole('pasar')" class="role-card bg-white rounded-2xl card-shadow p-8 text-center">
+                    <div class="role-icon">🏪</div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-3">Pasar</h2>
+                    <p class="text-gray-600 mb-6">Dapatkan produk segar langsung dari petani lokal</p>
+                    <button class="btn-secondary text-white px-8 py-3 rounded-lg font-semibold w-full">
+                        Masuk sebagai Pasar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="hidden min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md">
+            <div class="text-center mb-8 slide-in">
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">🌾 AgriConnect</h1>
+                <p class="text-gray-600">Masuk sebagai <span id="loginRoleTitle" class="font-semibold">Petani</span></p>
+            </div>
+
+            <div class="bg-white rounded-2xl card-shadow p-8 slide-in">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Masuk ke Akun Anda</h2>
+
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" id="loginEmail" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none transition"
+                            placeholder="email@example.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <input type="password" id="loginPassword" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none transition"
+                            placeholder="••••••••">
+                    </div>
+
+                    <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg font-semibold">
+                        Masuk
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600">Belum punya akun?
+                        <button onclick="toRegister()" class="text-purple-600 font-semibold hover:underline">Daftar
+                            Sekarang</button>
+                    </p>
+                    <button onclick="backToRoleSelection()" class="text-gray-500 text-sm hover:underline mt-2">
+                        ← Kembali ke Pilihan Role
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="hidden min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-2xl">
+            <div class="text-center mb-8 slide-in">
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">🌾 AgriConnect</h1>
+                <p class="text-gray-600">Daftar sebagai <span id="registerRoleTitle" class="font-semibold">Petani</span>
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl card-shadow p-8 slide-in">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Buat Akun Baru</h2>
+
+                <form id="registerForm" class="space-y-4">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap *</label>
+                            <input type="text" id="regName" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none transition"
+                                placeholder="Nama lengkap">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">No. Telepon *</label>
+                            <input type="tel" id="regPhone" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none transition"
+                                placeholder="08xxxxxxxxxx">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                        <input type="email" id="regEmail" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none transition"
+                            placeholder="email@example.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Password *</label>
+                        <input type="password" id="regPassword" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none transition"
+                            placeholder="Minimal 6 karakter">
+                    </div>
+
+                    <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg font-semibold">
+                        Daftar
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600">Sudah punya akun?
+                        <button onclick="toLogin()" class="text-purple-600 font-semibold hover:underline">Masuk di
+                            sini</button>
+                    </p>
+                    <button onclick="backToRoleSelection()" class="text-gray-500 text-sm hover:underline mt-2">
+                        ← Kembali ke Pilihan Role
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Form Page -->
+    <div id="profilePage" class="hidden min-h-screen bg-gray-50 py-8 px-4">
+        <div class="max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl card-shadow p-8 fade-in">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Lengkapi Profil Anda</h2>
+                    <button onclick="handleLogout()"
+                        class="text-red-600 hover:text-red-700 font-semibold">Keluar</button>
+                </div>
+
+                <form id="profileForm" class="space-y-6">
+                    <!-- Informasi Pribadi -->
+                    <div class="border-b pb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Informasi Pribadi</h3>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap *</label>
+                                <input type="text" id="profName" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                    placeholder="Nama lengkap">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">No. Telepon *</label>
+                                <input type="tel" id="profPhone" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                    placeholder="08xxxxxxxxxx">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informasi Rekening -->
+                    <div class="border-b pb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Informasi Rekening Bank</h3>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Bank *</label>
+                                <select id="profBank" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none">
+                                    <option value="">Pilih Bank</option>
+                                    <option value="BCA">BCA</option>
+                                    <option value="Mandiri">Mandiri</option>
+                                    <option value="BNI">BNI</option>
+                                    <option value="BRI">BRI</option>
+                                    <option value="BSI">BSI</option>
+                                    <option value="CIMB">CIMB Niaga</option>
+                                    <option value="Other">Lainnya</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nomor Rekening *</label>
+                                <input type="text" id="profAccount" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                    placeholder="1234567890">
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nama Pemilik Rekening *</label>
+                            <input type="text" id="profAccountName" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                placeholder="Sesuai dengan rekening bank">
+                        </div>
+                    </div>
+
+                    <!-- Informasi Lahan -->
+                    <div class="border-b pb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Informasi Lahan</h3>
+
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Lokasi Lahan *</label>
+                            <input type="text" id="profLocation" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                placeholder="Contoh: Desa Sukamaju, Kec. Cianjur, Jawa Barat">
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Luas Lahan (Ha) *</label>
+                                <input type="number" id="profLandSize" required step="0.1"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                    placeholder="Contoh: 2.5">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Jenis Tanaman Utama
+                                    *</label>
+                                <input type="text" id="profCrop" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                    placeholder="Contoh: Padi, Jagung, Cabai">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dokumen Legal -->
+                    <div class="pb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Dokumen Legal</h3>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Foto KTP *</label>
+                                <input type="file" id="profKTP" accept="image/*" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                    onchange="handlePreviewImage(this, 'ktpPreview')">
+                                <div id="ktpPreview" class="mt-2"></div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Dokumen Kepemilikan Lahan
+                                    (Opsional)</label>
+                                <input type="file" id="profLandDoc" accept="image/*,application/pdf"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                    onchange="handlePreviewImage(this, 'landDocPreview')">
+                                <div id="landDocPreview" class="mt-2"></div>
+                                <p class="text-sm text-gray-500 mt-1">Format: JPG, PNG, atau PDF (Maks. 5MB)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg font-semibold">
+                        Simpan Profil
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Market Profile Form Page -->
+    <div id="marketProfilePage" class="hidden min-h-screen bg-gray-50 py-8 px-4">
+        <div class="max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl card-shadow p-8 fade-in">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Lengkapi Profil Toko Anda</h2>
+                    <button onclick="handleLogout()"
+                        class="text-red-600 hover:text-red-700 font-semibold">Keluar</button>
+                </div>
+
+                <form id="marketProfileForm" class="space-y-6">
+                    <!-- Informasi Pribadi -->
+                    <div class="border-b pb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Informasi Pribadi</h3>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Pemilik Toko *</label>
+                                <input type="text" id="marketProfName" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                    placeholder="Nama lengkap">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">No. Telepon *</label>
+                                <input type="tel" id="marketProfPhone" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                    placeholder="08xxxxxxxxxx">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informasi Rekening -->
+                    <div class="border-b pb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Informasi Rekening Bank</h3>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Bank *</label>
+                                <select id="marketProfBank" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none">
+                                    <option value="">Pilih Bank</option>
+                                    <option value="BCA">BCA</option>
+                                    <option value="Mandiri">Mandiri</option>
+                                    <option value="BNI">BNI</option>
+                                    <option value="BRI">BRI</option>
+                                    <option value="BSI">BSI</option>
+                                    <option value="CIMB">CIMB Niaga</option>
+                                    <option value="Other">Lainnya</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nomor Rekening *</label>
+                                <input type="text" id="marketProfAccount" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                    placeholder="1234567890">
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nama Pemilik Rekening *</label>
+                            <input type="text" id="marketProfAccountName" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                placeholder="Sesuai dengan rekening bank">
+                        </div>
+                    </div>
+
+                    <!-- Informasi Usaha -->
+                    <div class="border-b pb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Informasi Usaha</h3>
+
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nama Toko / Kios *</label>
+                            <input type="text" id="marketProfShopName" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                placeholder="Contoh: Toko Sayur Segar">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Alamat Toko / Kios *</label>
+                            <textarea id="marketProfShopAddress" required rows="3"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                placeholder="Alamat lengkap toko"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Dokumen -->
+                    <div class="pb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Dokumen</h3>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Foto KTP *</label>
+                                <input type="file" id="marketProfKTP" accept="image/*" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                    onchange="handlePreviewImage(this, 'marketKtpPreview')">
+                                <div id="marketKtpPreview" class="mt-2"></div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Foto Toko *</label>
+                                <input type="file" id="marketProfShopPhoto" accept="image/*" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                                    onchange="handlePreviewImage(this, 'marketShopPhotoPreview')">
+                                <div id="marketShopPhotoPreview" class="mt-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg font-semibold">
+                        Simpan Profil
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="hidden min-h-screen bg-gray-50">
+        <!-- Header -->
+        <header class="gradient-bg text-white shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 py-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold">🌾 AgriConnect</h1>
+                        <p class="text-purple-100 mt-1">Dashboard Petani</p>
+                    </div>
+                    <button onclick="handleLogout()"
+                        class="bg-white text-purple-600 px-6 py-2 rounded-lg font-semibold hover:bg-purple-50 transition">
+                        Keluar
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 py-8">
+            <!-- Welcome Card -->
+            <div
+                class="bg-gradient-to-r from-green-400 to-blue-500 rounded-2xl p-8 text-white mb-8 card-shadow slide-in">
+                <h2 class="text-2xl font-bold mb-2">Selamat Datang, <span id="dashboardName">Petani</span>! 👋</h2>
+                <p class="text-green-50">Profil Anda telah lengkap. Siap terhubung dengan pasar!</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-xl p-6 card-shadow slide-in">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Luas Lahan</p>
+                            <p class="text-3xl font-bold text-gray-800 mt-2"><span id="dashLandSize">0</span> Ha</p>
+                        </div>
+                        <div class="bg-green-100 p-4 rounded-full">
+                            <span class="text-3xl">🌱</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow slide-in">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Tanaman Utama</p>
+                            <p class="text-xl font-bold text-gray-800 mt-2" id="dashCrop">-</p>
+                        </div>
+                        <div class="bg-yellow-100 p-4 rounded-full">
+                            <span class="text-3xl">🌾</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow slide-in">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Status Akun</p>
+                            <p class="text-xl font-bold text-green-600 mt-2">✓ Terverifikasi</p>
+                        </div>
+                        <div class="bg-blue-100 p-4 rounded-full">
+                            <span class="text-3xl">✓</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Details -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl p-6 card-shadow fade-in">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Informasi Pribadi</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-gray-600">Nama:</span>
+                            <span class="font-semibold" id="dashName">-</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-gray-600">No. Telepon:</span>
+                            <span class="font-semibold" id="dashPhone">-</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-gray-600">Lokasi Lahan:</span>
+                            <span class="font-semibold" id="dashLocation">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow fade-in">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Informasi Rekening</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-gray-600">Bank:</span>
+                            <span class="font-semibold" id="dashBank">-</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-gray-600">No. Rekening:</span>
+                            <span class="font-semibold" id="dashAccount">-</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-gray-600">Atas Nama:</span>
+                            <span class="font-semibold" id="dashAccountName">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-8 grid md:grid-cols-3 gap-4">
+                <button onclick="handleEditProfile()"
+                    class="bg-purple-600 text-white py-4 rounded-xl font-semibold hover:bg-purple-700 transition card-shadow">
+                    Edit Profil
+                </button>
+                <button onclick="handleShowCommodityModal()"
+                    class="bg-green-600 text-white py-4 rounded-xl font-semibold hover:bg-green-700 transition card-shadow">
+                    Jual Komoditas
+                </button>
+                <button onclick="handleContactSupport()"
+                    class="bg-blue-600 text-white py-4 rounded-xl font-semibold hover:bg-blue-700 transition card-shadow">
+                    Hubungi Support
+                </button>
+            </div>
+            <!-- Balance Card -->
+            <div class="bg-gradient-to-r from-green-500 to-green-600 rounded-xl p-6 card-shadow text-white mb-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-green-100 text-sm">Saldo Penjualan</p>
+                        <p class="text-4xl font-bold" id="farmerBalance">Rp 0</p>
+                        <p class="text-green-100 text-sm mt-2">
+                            <span id="farmerTransactions">0</span> transaksi berhasil
+                        </p>
+                    </div>
+                    <div class="text-6xl opacity-50">💵</div>
+                </div>
+            </div>
+            <!-- Commodity Summary Section -->
+            <div class="mt-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Ringkasan Komoditas Anda</h3>
+
+                <!-- Filter Buttons -->
+                <div class="flex gap-2 mb-6 overflow-x-auto">
+                    <button onclick="handleFilterCommodities('all')" id="filterComAll"
+                        class="px-6 py-2 rounded-lg font-semibold bg-green-600 text-white whitespace-nowrap">
+                        Semua
+                    </button>
+                    <button onclick="handleFilterCommodities('menunggu_verifikasi')" id="filterComPending"
+                        class="px-6 py-2 rounded-lg font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300 whitespace-nowrap">
+                        Menunggu Verifikasi
+                    </button>
+                    <button onclick="handleFilterCommodities('terverifikasi')" id="filterComVerified"
+                        class="px-6 py-2 rounded-lg font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300 whitespace-nowrap">
+                        Disetujui
+                    </button>
+                    <button onclick="handleFilterCommodities('ditolak')" id="filterComRejected"
+                        class="px-6 py-2 rounded-lg font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300 whitespace-nowrap">
+                        Ditolak
+                    </button>
+                </div>
+                <div id="farmerCommoditiesContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Commodities will be loaded here -->
+                    <div class="text-center py-8 text-gray-500">
+                        <p>Memuat data...</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Incoming Orders -->
+            <div class="mt-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">📦 Pesanan Masuk</h3>
+                <div id="farmerOrdersContainer" class="space-y-4">
+                    <div class="text-center py-8 text-gray-500">
+                        <p>Memuat pesanan...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Market Dashboard Page -->
+    <div id="marketDashboardPage" class="hidden min-h-screen bg-gray-50">
+        <!-- Header -->
+        <header class="gradient-bg text-white shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 py-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold">🏪 AgriConnect</h1>
+                        <p class="text-purple-100 mt-1">Dashboard Pasar</p>
+                    </div>
+                    <button onclick="handleLogout()"
+                        class="bg-white text-purple-600 px-6 py-2 rounded-lg font-semibold hover:bg-purple-50 transition">
+                        Keluar
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 py-8">
+            <!-- Welcome Card -->
+            <div
+                class="bg-gradient-to-r from-blue-400 to-purple-500 rounded-2xl p-8 text-white mb-8 card-shadow slide-in">
+                <h2 class="text-2xl font-bold mb-2">Selamat Datang, <span id="marketDashboardName">Pasar</span>! 👋</h2>
+                <p class="text-blue-50">Toko: <span id="marketShopName" class="font-semibold">-</span></p>
+            </div>
+
+            <!-- Search Section -->
+            <div class="bg-white rounded-2xl p-6 card-shadow mb-8 fade-in">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">🔍 Cari Komoditas</h3>
+                <div class="grid md:grid-cols-3 gap-4 mb-4">
+                    <select id="commodityCategoryFilter"
+                        class="px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none">
+                        <option value="">Semua Kategori</option>
+                    </select>
+                    <input type="text" id="commoditySearchInput"
+                        class="px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                        placeholder="Cari berdasarkan nama...">
+                    <button onclick="handleSearchCommodities()"
+                        class="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+                        Cari
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-8 grid md:grid-cols-2 gap-4 mb-8">
+                <button onclick="handleEditMarketProfile()"
+                    class="bg-purple-600 text-white py-4 rounded-xl font-semibold hover:bg-purple-700 transition card-shadow">
+                    Edit Profil
+                </button>
+                <button onclick="handleContactSupport()"
+                    class="bg-blue-600 text-white py-4 rounded-xl font-semibold hover:bg-blue-700 transition card-shadow">
+                    Hubungi Support
+                </button>
+            </div>
+
+            <!-- Balance Card -->
+            <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl p-6 card-shadow text-white mb-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-blue-100 text-sm">Total Pembelian</p>
+                        <p class="text-4xl font-bold" id="buyerBalance">Rp 0</p>
+                        <p class="text-blue-100 text-sm mt-2">
+                            <span id="buyerTransactions">0</span> transaksi berhasil
+                        </p>
+                    </div>
+                    <div class="text-6xl opacity-50">🛒</div>
+                </div>
+            </div>
+
+            <!-- Top 3 Commodities -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">📊 Komoditas dengan Supply Terbanyak</h3>
+                <div id="topCommoditiesContainer" class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center py-8 text-gray-500">
+                        <p>Memuat data...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Results -->
+            <div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">🛒 Daftar Komoditas</h3>
+                <div id="searchResultsContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="col-span-full text-center py-8 text-gray-500">
+                        <p>Gunakan pencarian untuk menemukan komoditas</p>
+                    </div>
+                </div>
+            </div><!-- Order History -->
+            <div class="mt-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">📋 Riwayat Pesanan Saya</h3>
+
+                <!-- Status Filter Tabs -->
+                <div class="flex gap-2 mb-6 overflow-x-auto">
+                    <button onclick="handleFilterOrders('all')" id="filterAll"
+                        class="px-6 py-2 rounded-lg font-semibold bg-green-600 text-white whitespace-nowrap">
+                        Semua
+                    </button>
+                    <button onclick="handleFilterOrders('menunggu_konfirmasi')" id="filterPending"
+                        class="px-6 py-2 rounded-lg font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300 whitespace-nowrap">
+                        Menunggu Konfirmasi
+                    </button>
+                    <button onclick="handleFilterOrders('disetujui')" id="filterApproved"
+                        class="px-6 py-2 rounded-lg font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300 whitespace-nowrap">
+                        Disetujui
+                    </button>
+                    <button onclick="handleFilterOrders('ditolak')" id="filterRejected"
+                        class="px-6 py-2 rounded-lg font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300 whitespace-nowrap">
+                        Ditolak
+                    </button>
+                </div>
+                <!-- Orders Container -->
+                <div id="buyerOrdersContainer" class="space-y-4">
+                    <div class="text-center py-8 text-gray-500">
+                        <p>Memuat riwayat pesanan...</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Purchase Modal -->
+            <div id="purchaseModal"
+                class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+                <div class="bg-white rounded-2xl w-full max-w-lg card-shadow slide-in">
+                    <div class="p-6 border-b flex justify-between items-center">
+                        <h3 class="text-2xl font-bold text-gray-800">🛒 Beli Komoditas</h3>
+                        <button onclick="closePurchaseModal()"
+                            class="text-gray-500 hover:text-gray-700 font-bold text-xl">&times;</button>
+                    </div>
+
+                    <div class="p-6 space-y-4">
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-gray-800" id="buyCommodityLabel">-</h4>
+                            <p class="text-sm text-gray-600">Petani: <span id="buyFarmerName">-</span></p>
+                            <p class="text-sm text-gray-600">Harga: <span id="buyPricePerKg"
+                                    class="font-semibold text-green-600">-</span></p>
+                            <p class="text-sm text-gray-600">Stok Tersedia: <span id="buyMaxStock"
+                                    class="font-semibold">-</span></p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Jumlah Pembelian (kg)</label>
+                            <input type="number" id="buyQuantity"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500"
+                                placeholder="Contoh: 10" oninput="calculatePurchaseTotal()">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Alamat Pengiriman</label>
+                            <textarea id="buyAddress" rows="3"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500"
+                                placeholder="Alamat lengkap tujuan pengiriman"></textarea>
+                        </div>
+
+                        <!-- Payment Info Section -->
+                        <div class="bg-blue-50 rounded-lg p-4 border border-blue-100">
+                            <h5 class="font-bold text-gray-800 mb-2 border-b border-blue-200 pb-2">💳 Transfer
+                                Pembayaran</h5>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <p class="text-gray-500 text-xs">Bank Tujuan</p>
+                                    <p class="font-semibold text-gray-800" id="buyerBankName">-</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 text-xs">Atas Nama</p>
+                                    <p class="font-semibold text-gray-800" id="buyerAccountHolder">-</p>
+                                </div>
+                                <div class="col-span-2">
+                                    <p class="text-gray-500 text-xs">Nomor Rekening</p>
+                                    <div
+                                        class="flex items-center justify-between bg-white p-2 rounded border border-blue-100 mt-1">
+                                        <p class="font-mono font-bold text-lg text-blue-700 tracking-wider"
+                                            id="buyerAccountNumber">-</p>
+                                        <button onclick="copyAccountNumber()" class="text-gray-400 hover:text-blue-600"
+                                            title="Salin">
+                                            📋
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Bukti Transfer (Wajib)</label>
+                            <input type="file" id="buyTransferProof" accept="image/*"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500">
+                            <p class="text-xs text-gray-500 mt-1">Format: JPG, PNG. Maksimal 2MB.</p>
+                        </div>
+
+                        <div class="flex justify-between items-center bg-gray-100 p-4 rounded-lg">
+                            <span class="font-semibold text-gray-700">Total Pembayaran:</span>
+                            <span id="buyTotal" class="text-2xl font-bold text-green-600">Rp 0</span>
+                        </div>
+
+                        <button onclick="submitPurchaseOrder()"
+                            class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                            ✅ Buat Pesanan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Admin Dashboard Page -->
+    <div id="adminDashboardPage" class="hidden min-h-screen bg-gray-50">
+        <header class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-6 card-shadow">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold">🔐 Super Admin Dashboard</h1>
+                    <p class="text-purple-100 mt-1">Admin: <span id="adminEmail">-</span></p>
+                </div>
+                <button onclick="handleLogout()"
+                    class="bg-white text-purple-600 px-6 py-2 rounded-lg font-semibold hover:bg-purple-50 transition">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Statistics Cards -->
+        <div class="grid md:grid-cols-5 gap-4 mb-8">
+            <!-- Total Farmers -->
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Total Petani</p>
+                        <p class="text-3xl font-bold text-green-600" id="totalFarmers">0</p>
+                    </div>
+                    <div class="text-4xl">🌾</div>
+                </div>
+            </div>
+
+            <!-- Total Buyers -->
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Total Pembeli</p>
+                        <p class="text-3xl font-bold text-blue-600" id="totalBuyers">0</p>
+                    </div>
+                    <div class="text-4xl">🏪</div>
+                </div>
+            </div>
+
+            <!-- Platform Balance (Saldo) -->
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Saldo Platform</p>
+                        <p class="text-2xl font-bold text-purple-600" id="platformBalance">Rp 0</p>
+                        <p class="text-xs text-gray-400 mt-1">Total pembayaran masuk</p>
+                    </div>
+                    <div class="text-4xl">💰</div>
+                </div>
+            </div>
+
+            <!-- Platform Profit -->
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Profit Platform</p>
+                        <p class="text-2xl font-bold text-green-600" id="platformProfit">Rp 0</p>
+                        <p class="text-xs text-gray-400 mt-1">Dari order disetujui</p>
+                    </div>
+                    <div class="text-4xl">📈</div>
+                </div>
+            </div>
+
+            <!-- Successful Transactions -->
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Transaksi Berhasil</p>
+                        <p class="text-3xl font-bold text-orange-600" id="successfulTransactions">0</p>
+                    </div>
+                    <div class="text-4xl">✅</div>
+                </div>
+            </div>
+        </div>
+        <!-- User Lists Buttons -->
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+            <!-- Farmers Button -->
+            <button onclick="showFarmersModal()"
+                class="bg-white rounded-xl p-6 card-shadow hover:shadow-lg transition text-left">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">📋 Daftar Petani</h3>
+                        <p class="text-3xl font-bold text-green-600" id="totalFarmersBtn">0</p>
+                        <p class="text-sm text-gray-500 mt-1">Klik untuk lihat detail</p>
+                    </div>
+                    <div class="text-4xl">👨‍🌾</div>
+                </div>
+            </button>
+
+            <!-- Buyers Button -->
+            <button onclick="showBuyersModal()"
+                class="bg-white rounded-xl p-6 card-shadow hover:shadow-lg transition text-left">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">📋 Daftar Pembeli</h3>
+                        <p class="text-3xl font-bold text-blue-600" id="totalBuyersBtn">0</p>
+                        <p class="text-sm text-gray-500 mt-1">Klik untuk lihat detail</p>
+                    </div>
+                    <div class="text-4xl">🏪</div>
+                </div>
+            </button>
+        </div>
+
+        <!-- Payment Account Settings Section -->
+        <div class="bg-white rounded-xl p-6 card-shadow mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800">💳 Rekening Transfer Platform</h2>
+                    <p class="text-sm text-gray-500 mt-1">Kelola informasi rekening untuk pembayaran pembeli</p>
+                </div>
+                <button onclick="handleEditPaymentAccount()"
+                    class="bg-purple-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-purple-700 transition">
+                    ✏️ Edit Rekening
+                </button>
+            </div>
+
+            <!-- Current Account Info Display -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-blue-50 rounded-lg p-4">
+                    <p class="text-sm text-gray-600 mb-1">Nama Bank</p>
+                    <p class="text-lg font-bold text-gray-800" id="adminBankName">-</p>
+                </div>
+                <div class="bg-green-50 rounded-lg p-4">
+                    <p class="text-sm text-gray-600 mb-1">Nomor Rekening</p>
+                    <p class="text-lg font-bold text-gray-800" id="adminAccountNumber">-</p>
+                </div>
+                <div class="bg-purple-50 rounded-lg p-4">
+                    <p class="text-sm text-gray-600 mb-1">Atas Nama</p>
+                    <p class="text-lg font-bold text-gray-800" id="adminAccountHolder">-</p>
+                </div>
+            </div>
+
+            <div class="mt-4 text-xs text-gray-500">
+                <p>Terakhir diubah: <span id="adminAccountUpdatedAt">-</span></p>
+                <p>Oleh: <span id="adminAccountUpdatedBy">-</span></p>
+            </div>
+        </div>
+
+        <main class="max-w-7xl mx-auto p-6">
+            <!-- Pending Orders Section -->
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">📋 Pesanan Pending</h2>
+                <div id="adminOrdersContainer" class="space-y-6">
+                    <div class="text-center py-12 text-gray-500">
+                        <p>Memuat pesanan...</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Pending Commodities Section -->
+            <div class="mt-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">📦 Komoditas Menunggu Persetujuan</h2>
+                <div id="pendingCommoditiesContainer" class="space-y-6">
+                    <div class="text-center py-12 text-gray-500">
+                        <p>Memuat komoditas...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Commodity Sales Modal -->
+    <div id="commodityModal" class="hidden fixed inset-0 bg-black bg-opacity-50 items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl card-shadow p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Jual Komoditas</h2>
+                <button onclick="handleHideCommodityModal()" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    ×
+                </button>
+            </div>
+
+            <form id="commodityForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Nama Komoditas *</label>
+                    <select name="nama_komoditas" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none">
+                        <option value="">Pilih Komoditas</option>
+                    </select>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Jumlah Supply (kg) *</label>
+                        <input type="number" name="supply_kg" required min="1" step="0.1"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                            placeholder="Contoh: 100">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Harga per kg (Rp) *</label>
+                        <input type="number" name="harga_kg" required min="1" step="1"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                            placeholder="Contoh: 15000">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Kualitas Grade *</label>
+                        <select name="quality_grade" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none">
+                            <option value="">Pilih Grade</option>
+                            <option value="A">A - Kualitas Terbaik</option>
+                            <option value="B">B - Kualitas Baik</option>
+                            <option value="C">C - Kualitas Standar</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tanggal Panen *</label>
+                        <input type="date" name="tanggal_panen" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Lokasi Kebun (Kecamatan) *</label>
+                    <input type="text" name="lokasi" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                        placeholder="Contoh: Kec. Cianjur">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Foto Produk *</label>
+                    <input type="file" name="foto_produk" accept="image/*" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                        onchange="handlePreviewProductPhoto(this)">
+                    <div id="productPhotoPreview" class="mt-2"></div>
+                </div>
+
+                <div class="flex gap-4 mt-6">
+                    <button type="button" onclick="handleHideCommodityModal()"
+                        class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-400 transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="flex-1 btn-primary text-white py-3 rounded-lg font-semibold">
+                        Simpan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Purchase Order Modal -->
+    <div id="purchaseModal" class="hidden fixed inset-0 bg-black bg-opacity-50 items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl card-shadow p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Beli Komoditas</h2>
+                <button onclick="handleHidePurchaseModal()" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    ×
+                </button>
+            </div>
+
+            <!-- Commodity Info Display -->
+            <div class="bg-gray-50 rounded-lg p-4 mb-6">
+                <h3 class="font-bold text-gray-800 mb-2" id="purchaseCommodityName">-</h3>
+                <div class="grid grid-cols-2 gap-3 text-sm">
+                    <div>
+                        <span class="text-gray-600">Petani:</span>
+                        <span class="font-semibold ml-2" id="purchaseFarmerName">-</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-600">Stok Tersedia:</span>
+                        <span class="font-semibold ml-2" id="purchaseAvailableStock">-</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-600">Harga/kg:</span>
+                        <span class="font-semibold ml-2 text-green-600" id="purchasePricePerKg">-</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-600">Grade:</span>
+                        <span class="font-semibold ml-2" id="purchaseGrade">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="purchaseForm" class="space-y-4">
+                <!-- Quantity -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Jumlah (kg) *</label>
+                    <input type="number" name="jumlah_kg" id="purchaseQuantity" required min="1"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                        placeholder="Masukkan jumlah dalam kg" oninput="handleCalculatePurchasePrice()">
+                    <p class="text-xs text-gray-500 mt-1">Minimal 1 kg, maksimal sesuai stok tersedia</p>
+                </div>
+
+                <!-- Delivery Location -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Lokasi Pengiriman *</label>
+                    <select name="lokasi_pengiriman" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none">
+                        <option value="">Pilih Lokasi</option>
+                        <option value="Jakarta Pusat">Jakarta Pusat</option>
+                        <option value="Jakarta Utara">Jakarta Utara</option>
+                        <option value="Jakarta Selatan">Jakarta Selatan</option>
+                        <option value="Jakarta Timur">Jakarta Timur</option>
+                        <option value="Jakarta Barat">Jakarta Barat</option>
+                        <option value="Bogor">Bogor</option>
+                        <option value="Depok">Depok</option>
+                        <option value="Tangerang">Tangerang</option>
+                        <option value="Bekasi">Bekasi</option>
+                        <option value="Bandung">Bandung</option>
+                        <option value="Surabaya">Surabaya</option>
+                        <option value="Semarang">Semarang</option>
+                        <option value="Yogyakarta">Yogyakarta</option>
+                        <option value="Malang">Malang</option>
+                        <option value="Medan">Medan</option>
+                    </select>
+                </div>
+
+                <!-- Price Summary -->
+                <div class="bg-green-50 rounded-lg p-4 border-2 border-green-200">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-gray-700">Harga per kg:</span>
+                        <span class="font-semibold" id="displayPricePerKg">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-gray-700">Jumlah:</span>
+                        <span class="font-semibold" id="displayQuantity">0 kg</span>
+                    </div>
+                    <div class="border-t-2 border-green-300 my-2"></div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-bold text-gray-800">Total Harga:</span>
+                        <span class="text-2xl font-bold text-green-600" id="displayTotalPrice">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Payment Account Information -->
+                <div class="bg-gradient-to-r from-blue-50 to-purple-50 border-2 border-blue-200 rounded-xl p-6 mb-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                        <span class="text-2xl mr-2">💳</span>
+                        Informasi Transfer Pembayaran
+                    </h3>
+
+                    <div class="space-y-3">
+                        <div class="bg-white rounded-lg p-4">
+                            <p class="text-sm text-gray-600 mb-1">Bank Tujuan</p>
+                            <p class="text-xl font-bold text-gray-800" id="buyerBankName">Memuat...</p>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4">
+                            <p class="text-sm text-gray-600 mb-1">Nomor Rekening</p>
+                            <div class="flex items-center justify-between">
+                                <p class="text-xl font-bold text-blue-600" id="buyerAccountNumber">Memuat...</p>
+                                <button type="button" onclick="copyAccountNumber()"
+                                    class="text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded-lg hover:bg-blue-200 transition">
+                                    📋 Salin
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4">
+                            <p class="text-sm text-gray-600 mb-1">Atas Nama</p>
+                            <p class="text-lg font-semibold text-gray-800" id="buyerAccountHolder">Memuat...</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+                        <p class="text-xs text-yellow-800">
+                            ℹ️ Silakan transfer sesuai total pembayaran ke rekening di atas, lalu upload bukti transfer.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Payment Proof Upload -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Upload Bukti Transfer *</label>
+                    <input type="file" name="bukti_transfer" accept="image/*,.pdf" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                        onchange="handlePreviewPaymentProof(this)">
+                    <p class="text-xs text-gray-500 mt-1">Format: JPG, PNG, atau PDF (Max 5MB)</p>
+                    <div id="paymentProofPreview" class="mt-2"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-4 mt-6">
+                    <button type="button" onclick="handleHidePurchaseModal()"
+                        class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-400 transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="flex-1 btn-primary text-white py-3 rounded-lg font-semibold">
+                        Kirim Pesanan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Farmers List Modal -->
+    <div id="farmersModal"
+        class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl card-shadow p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">👨‍🌾 Daftar Petani</h2>
+                <button onclick="hideFarmersModal()" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    ×
+                </button>
+            </div>
+
+            <div id="farmersModalContent" class="space-y-4">
+                <p class="text-gray-500 text-center">Memuat...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Buyers List Modal -->
+    <div id="buyersModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl card-shadow p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">🏪 Daftar Pembeli</h2>
+                <button onclick="hideBuyersModal()" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    ×
+                </button>
+            </div>
+
+            <div id="buyersModalContent" class="space-y-4">
+                <p class="text-gray-500 text-center">Memuat...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Detail Modal -->
+    <div id="userDetailModal"
+        class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl card-shadow p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-800" id="userDetailTitle">Detail User</h2>
+                <button onclick="hideUserDetailModal()" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    ×
+                </button>
+            </div>
+
+            <div id="userDetailContent">
+                <p class="text-gray-500 text-center">Memuat...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Firebase SDK (Compat version to avoid CORS issues) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAj-9iHUqHMEigGP3ek1MUk0e4pu6z7ayE",
+            authDomain: "agriconnect-f98ad.firebaseapp.com",
+            projectId: "agriconnect-f98ad",
+            storageBucket: "agriconnect-f98ad.firebasestorage.app",
+            messagingSenderId: "176330299220",
+            appId: "1:176330299220:web:bcb15e0c93a07c721fdac1"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+    </script>
+
+    <!-- Load Main Application -->
+    <script src="js/app.js"></script>
+
+    <!-- Load Module Files -->
+    <script type="module" src="js/auth.js"></script>
+    <!-- Core Logic Scripts -->
+    <script src="js/firebase-config.js" type="module"></script>
+    <script src="js/farmer-commodity.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/balance.js"></script>
+    <script src="js/payment-account.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script type="module" src="js/commodity.js"></script>
+    <script type="module" src="js/market-dashboard.js"></script>
+
+    <!-- Initialize Application and Event Handlers -->
+    <script type="module">
+        // Initialize authentication
+        if (window.initAuth) {
+            initAuth();
+        } else {
+            // Fallback if initAuth not yet on window?
+            // Since this is module, it should wait for other modules.
+            // But let's check explicitly or import it if needed.
+            // However, relying on side-effect of auth.js helps.
+            // But if both are modules, they run in order? Yes.
+            initAuth();
+        }
+
+
+        // Populate commodity dropdown
+        window.addEventListener('DOMContentLoaded', function () {
+            const commoditySelect = document.querySelector('select[name="nama_komoditas"]');
+            if (commoditySelect) {
+                COMMODITIES.forEach(commodity => {
+                    const option = document.createElement('option');
+                    option.value = commodity.value;
+                    option.textContent = commodity.label;
+                    commoditySelect.appendChild(option);
+                });
+            }
+
+            // Populate category filter dropdown for market search
+            const categoryFilter = document.getElementById('commodityCategoryFilter');
+            if (categoryFilter) {
+                COMMODITIES.forEach(commodity => {
+                    const option = document.createElement('option');
+                    option.value = commodity.value;
+                    option.textContent = commodity.label;
+                    categoryFilter.appendChild(option);
+                });
+            }
+        });
+
+        // Global functions for HTML onclick handlers
+        window.selectRole = function (role) {
+            showLogin(role);
+        };
+
+        window.toRegister = function () {
+            const role = document.getElementById('loginRoleTitle').textContent.toLowerCase();
+            showRegister(role === 'petani' ? 'petani' : 'pasar');
+        };
+
+        window.toLogin = function () {
+            const role = document.getElementById('registerRoleTitle').textContent.toLowerCase();
+            showLogin(role === 'petani' ? 'petani' : 'pasar');
+        };
+
+        window.backToRoleSelection = function () {
+            showRoleSelection();
+        };
+
+        window.handleLogout = function () {
+            logoutUser();
+        };
+
+        window.handleEditProfile = function () {
+            showProfile();
+        };
+
+        window.handlePreviewImage = function (input, previewId) {
+            previewImage(input, previewId);
+        };
+
+        // Commodity modal handlers
+        window.handleShowCommodityModal = function () {
+            showCommodityModal();
+        };
+
+        window.handleHideCommodityModal = function () {
+            hideCommodityModal();
+        };
+
+        window.handlePreviewProductPhoto = function (input) {
+            previewProductPhoto(input);
+        };
+
+        // Purchase order handlers
+        window.handleHidePurchaseModal = function () {
+            hidePurchaseModal();
+        };
+
+        window.handleCalculatePurchasePrice = function () {
+            calculatePurchasePrice();
+        };
+
+        window.handlePreviewPaymentProof = function (input) {
+            previewPaymentProof(input);
+        };
+
+        // Order history handlers
+        window.handleFilterOrders = function (status) {
+            filterOrders(status);
+        };
+
+        // Admin handlers
+        window.handleApproveOrder = async function (orderId) {
+            await approveOrder(orderId);
+        };
+        window.handleRejectOrder = async function (orderId) {
+            await rejectOrder(orderId);
+        };
+
+        // Commodity approval handlers
+        window.handleApproveCommodity = async function (docPath, commodityType, commodityId) {
+            await approveCommodity(docPath, commodityType, commodityId);
+        };
+        window.handleRejectCommodity = async function (docPath) {
+            await rejectCommodity(docPath);
+        };
+
+        // Market feature handlers
+        window.handleSearchCommodities = async function () {
+            const searchTerm = document.getElementById('commoditySearchInput')?.value || '';
+            const categoryFilter = document.getElementById('commodityCategoryFilter')?.value || '';
+            try {
+                await searchCommodities(searchTerm, categoryFilter);
+            } catch (error) {
+                console.error('Search error:', error);
+            }
+        };
+
+        // Add enter key support for search
+        window.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.getElementById('commoditySearchInput');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function (e) {
+                    if (e.key === 'Enter') {
+                        handleSearchCommodities();
+                    }
+                });
+            }
+
+            // Load payment account settings if admin dashboard is visible
+            const adminDashboard = document.getElementById('adminDashboardPage');
+            if (adminDashboard && !adminDashboard.classList.contains('hidden')) {
+                loadPaymentAccountSettings();
+            }
+
+            // Auto-load payment account info when purchase modal becomes visible
+            const purchaseModal = document.getElementById('purchaseModal');
+            if (purchaseModal) {
+                // Create a MutationObserver to watch for class changes
+                const observer = new MutationObserver(function (mutations) {
+                    mutations.forEach(function (mutation) {
+                        if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                            // Check if modal is now visible (doesn't have 'hidden' class)
+                            if (!purchaseModal.classList.contains('hidden')) {
+                                // Load payment account info for buyer
+                                loadPaymentAccountForBuyer();
+                            }
+                        }
+                    });
+                });
+
+                // Start observing the modal for class attribute changes
+                observer.observe(purchaseModal, {
+                    attributes: true,
+                    attributeFilter: ['class']
+                });
+            }
+        });
+
+        // Global function to show purchase modal (can be called from anywhere)
+        window.showPurchaseModalWithPaymentInfo = async function () {
+            const modal = document.getElementById('purchaseModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                // Load payment account info
+                await loadPaymentAccountForBuyer();
+            }
+        };
+
+        // Login Form Handler
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            loginUser(email, password);
+        });
+
+        // Register Form Handler
+        document.getElementById('registerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+
+            if (password.length < 6) {
+                alert('❌ Password minimal 6 karakter!');
+                return;
+            }
+
+            registerUser(email, password, name, phone);
+        });
+
+        // Profile Form Handler
+        document.getElementById('profileForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const ktpFile = document.getElementById('profKTP').files[0];
+            const landDocFile = document.getElementById('profLandDoc').files[0];
+
+            // Convert files to base64
+            const ktpData = ktpFile ? await fileToBase64(ktpFile) : null;
+            const landDocData = landDocFile ? await fileToBase64(landDocFile) : null;
+
+            const profileData = {
+                name: document.getElementById('profName').value.trim(),
+                phone: document.getElementById('profPhone').value.trim(),
+                bank: document.getElementById('profBank').value,
+                account: document.getElementById('profAccount').value.trim(),
+                accountName: document.getElementById('profAccountName').value.trim(),
+                location: document.getElementById('profLocation').value.trim(),
+                landSize: document.getElementById('profLandSize').value,
+                crop: document.getElementById('profCrop').value.trim(),
+                ktp: ktpData,
+                landDoc: landDocData
+            };
+
+            saveProfile(profileData);
+        });
+
+        // Market Profile Form Handler
+        document.getElementById('marketProfileForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const ktpFile = document.getElementById('marketProfKTP').files[0];
+            const shopPhotoFile = document.getElementById('marketProfShopPhoto').files[0];
+
+            // Convert files to base64
+            const ktpData = ktpFile ? await fileToBase64(ktpFile) : null;
+            const shopPhotoData = shopPhotoFile ? await fileToBase64(shopPhotoFile) : null;
+
+            const profileData = {
+                name: document.getElementById('marketProfName').value.trim(),
+                phone: document.getElementById('marketProfPhone').value.trim(),
+                bank: document.getElementById('marketProfBank').value,
+                account: document.getElementById('marketProfAccount').value.trim(),
+                accountName: document.getElementById('marketProfAccountName').value.trim(),
+                shopName: document.getElementById('marketProfShopName').value.trim(),
+                shopAddress: document.getElementById('marketProfShopAddress').value.trim(),
+                ktp: ktpData,
+                shopPhoto: shopPhotoData
+            };
+
+            saveProfile(profileData);
+        });
+
+        // Commodity Form Handler
+        document.getElementById('commodityForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            submitCommodity(formData);
+        });
+
+        // Purchase Form Handler
+        document.getElementById('purchaseForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            submitPurchaseOrder(formData);
+        });
+
+        // Payment Account Form Handler
+        document.getElementById('paymentAccountForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = {
+                bank_name: document.getElementById('editBankName').value,
+                account_number: document.getElementById('editAccountNumber').value,
+                account_holder: document.getElementById('editAccountHolder').value
+            };
+
+            await savePaymentAccountSettings(formData);
+        });
+    </script>
+
+    <!-- Edit Payment Account Modal -->
+    <div id="editPaymentAccountModal"
+        class="hidden fixed inset-0 bg-black bg-opacity-50 items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl card-shadow p-8 max-w-md w-full">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Edit Rekening Platform</h2>
+                <button onclick="handleClosePaymentAccountModal()" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    ×
+                </button>
+            </div>
+
+            <form id="paymentAccountForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Nama Bank *</label>
+                    <select id="editBankName" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none">
+                        <option value="">Pilih Bank</option>
+                        <option value="BCA">BCA</option>
+                        <option value="Mandiri">Mandiri</option>
+                        <option value="BNI">BNI</option>
+                        <option value="BRI">BRI</option>
+                        <option value="BSI">BSI</option>
+                        <option value="CIMB">CIMB Niaga</option>
+                        <option value="Permata">Permata Bank</option>
+                        <option value="Danamon">Danamon</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Nomor Rekening *</label>
+                    <input type="text" id="editAccountNumber" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                        placeholder="1234567890">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Atas Nama *</label>
+                    <input type="text" id="editAccountHolder" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                        placeholder="PT AgriConnect Indonesia">
+                </div>
+
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    <p class="text-sm text-yellow-800">
+                        ⚠️ <strong>Perhatian:</strong> Perubahan rekening akan langsung terlihat oleh semua pembeli.
+                    </p>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition">
+                    💾 Simpan Perubahan
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
